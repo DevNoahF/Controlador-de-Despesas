@@ -1,0 +1,373 @@
+@import url('https://fonts.googleapis.com/css2?family=Fira+Sans:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&family=Noto+Sans:ital,wght@0,100..900;1,100..900&family=Oswald:wght@200..700&display=swap');
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body{
+    background: radial-gradient(circle at 15% 20%, #e4f4ff 0%, #f5f7fb 35%),
+                linear-gradient(135deg, #0f172a 0%, #1e2a47 35%, #0ea5e9 100%);
+    min-height: 100vh;
+    font-family: 'Fira Sans', sans-serif;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    color: black;
+
+}
+
+.container{
+    width: 100%;
+    max-width: 1200px;
+    background-color: #fdfefe;
+    padding: 2rem;
+    border-radius: 24px;
+    box-shadow: 0 16px 40px rgba(15, 23, 42, 0.18);
+    border: 1px solid rgba(14, 165, 233, 0.12);
+    backdrop-filter: blur(6px);
+}
+
+h1{
+    text-align: center;
+    color: black;
+    margin-bottom: 35px;
+    font-size: 2.2rem;
+    font-weight: 600;
+    letter-spacing: -1.5px;
+}
+
+h2{
+    color: black;
+    margin-bottom: 1rem;
+    font-size: 1.5rem;
+    font-weight: 500;
+    
+}
+
+.balance-container{
+    text-align: center;
+    margin-bottom: 35px;
+    padding: 24px;
+    background: #6EB9DB;
+    border-radius: 1rem;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);  /* Caso necessario alterar para 0.05 para nao ficar muito para fora*/
+}
+
+.balance-container h1{
+    font-size: 3rem;
+    margin: 15px 0;
+}
+
+.summary{
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 24px;
+    margin-top: 24px;
+}
+
+.main-content{
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap:24px;
+}
+
+.income,
+.expenses{
+    background-color: white;
+    padding: 24px;
+    border-radius: 1rem;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.5);  /* Caso necessario alterar para 0.05 para nao ficar muito para fora*/
+    transition: transform 0.2s ease;
+
+}
+
+.income:hover,
+.expenses:hover{
+    transform: translateY(-2px);
+}
+
+.income h3{
+    color: #3ebf70;
+    font-size: 1.3rem;
+    font-weight: 500;
+}
+
+.expenses h3{
+    color: #d15e56;
+    font-size: 1.3rem;
+    font-weight: 500;
+}
+
+.income p,
+.expenses p{
+    margin-top: 8px;
+    font-size: 1.8rem;
+    font-weight: 600;
+}
+
+.income p{
+    color: #3ebf70;
+}
+
+.expenses p{
+    color: #d15e56;
+}
+
+.transaction-container{
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+}
+
+#transaction-list{
+    list-style: none;
+    max-height: 500px;
+    overflow-y: auto;
+    padding-right: 5px;
+    flex-grow: 1;
+}
+
+#transaction-list::-webkit-scrollbar{
+    width: 8px;
+}
+
+#transaction-list::-webkit-scrollbar-thumb{ /* Estilo da barra de rolagem */
+    background-color: rgba(122, 121, 121, 0.76);    /* TODO: mudar cor*/
+    border-radius: 4px;
+}
+
+#transaction-list::-webkit-scrollbar-track{
+    /*the thumb track é o fundo da barra de rolagem. */
+    background-color: #E2E3E5;
+    border-radius: 4px;
+}
+#transaction-list::-webkit-scrollbar-thumb{
+    /*the thumb is a parte arrastavel da barra de rolagem*/
+    background-color: #ff5e00;
+}
+
+#transaction-list::-webkit-scrollbar-thumb:hover{
+    background-color: #005acf;
+}
+
+.transaction{
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1rem 1.2rem;
+    margin-bottom: 12px;
+    border-radius: 12px;
+    background: linear-gradient(120deg, #ffffff 0%, #f7fbff 100%);
+    box-shadow: 0 8px 24px rgba(17, 24, 39, 0.08);
+    transition: all 0.3s ease;
+    border: 1px solid rgba(14, 165, 233, 0.08);
+    border-right: 8px solid transparent;
+    animation: slideIn 0.3s ease; /* Animação de entrada, caso necessario tirar forwards (ver qual fica melhor) */
+}
+
+.transaction:hover{
+    transform: translateY(-2px);
+    box-shadow: 0 10px 28px rgba(15, 23, 42, 0.12);
+}
+
+.transaction.income{
+    border-right-color: #3ebf70;
+}
+
+.transaction.expense{
+    border-right-color: #d15e56;
+}
+
+.transaction-content{
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 100%;
+    gap: 12px;
+}
+
+.transaction .description{
+    font-weight: 600;
+    color: #0f172a;
+    letter-spacing: -0.25px;
+}
+
+.amount-wrapper{
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.transaction .amount{
+    font-weight: 700;
+    font-size: 1.05rem;
+}
+
+.transaction.income .amount{
+    color: #2f9c63;
+}
+
+.transaction.expense .amount{
+    color: #d0463c;
+}
+
+@keyframes slideIn{
+    from{
+        opacity: 0;
+        transform: translateX(-20px);
+
+    }
+    to{
+        opacity: 1;
+        transform: translateX(0px);
+
+    }
+}
+
+.transaction .delete-btn{ /* Botão de deletar transação */
+    background: none;
+    border: none;
+    color: #94a3b8;
+    cursor: pointer;
+    font-size: 1.4rem;
+    opacity: 0;
+    transition: all 0.3s ease;
+    padding: 1px 4px;
+    border-radius: 4px;
+    margin-left: 12px;
+}
+
+.transaction:hover .delete-btn{
+    opacity: 1;
+    background-color: rgba(239, 68, 68, 0.12);
+}
+
+.transaction .delete-btn:hover{
+    background-color: #eb5f5f;
+    transform: scale(1.05);
+    color: white;
+}
+
+/*form container*/
+
+.form-container{
+    background: whitesmoke;
+    padding: 24px;
+    border-radius: 16px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);  /* Caso necessario alterar para 0.05 para nao ficar muito para fora*/
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+
+}
+
+.form-container form{
+    display: flex;
+    height: 100%    ;
+    flex-direction: column;
+}
+
+.form-group{
+    margin-bottom: 20px;
+}
+
+label{
+    display: block;
+    margin-bottom: 8px;
+    font-weight: 500;
+    color: #282e38;
+
+}
+
+input{
+    width: 100%;
+    padding: 12px 16px;
+    border: 2px solid #A2AEBB;
+    border-radius: 8px;
+    font-size: 1rem;
+    transition: all 0.3s ease;
+    background-color: white;
+}
+
+input:focus{
+    border-color: #1384cf;
+    outline: none;
+    box-shadow: 0 0 8px rgba(46, 139, 87, 0.3);
+}
+
+input:hover{
+    border-color: #E2E3E5;
+}
+
+small{
+    color: #718096;
+    font-size: 0.875rem;
+    margin-top:  4px;
+    display: block;
+}
+
+button{
+    width: 100%;
+    padding: 14px;
+    background:linear-gradient(135deg, #2e8b57 0%, #3ebf70 100%);
+    color: white;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 1.2rem;
+    font-weight: 500;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 12px rgba(102, 126, 234, 0.2);
+    margin-top: auto;
+}
+
+button:hover{
+    transform: translateY(-2px);
+    box-shadow: 0 6px 16px rgba(102, 126, 234, 0.3);
+}
+
+button:active{
+    transform: translateY(0);
+}
+
+/*Responsive styles*/
+@media (max-width: 900px){
+    .main-content{
+        grid-template-columns: 1fr;
+    }
+
+    #transaction-list{
+        max-height: 300px;
+    }
+}
+
+/* for cel*/
+@media (max-width: 480px) {
+  .container {
+    padding: 24px;
+  }
+
+  .summary {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+
+  .balance-container h1 {
+    font-size: 2.5rem;
+  }
+
+  .income p,
+  .expenses p {
+    font-size: 1.5rem;
+  }
+
+  .transaction {
+    padding: 14px 16px;
+  }
+
+  h1 {
+    font-size: 1.8rem;
+  }
+}

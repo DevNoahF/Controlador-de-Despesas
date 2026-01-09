@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Controlador de despesas</title>
+
+    <link rel="stylesheet" href="style.css">
+    <style>
+@import url('https://fonts.googleapis.com/css2?family=Fira+Sans:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&family=Oswald:wght@200..700&display=swap');
+</style>
+</head>
+<body>
+
+    <div class="container">
+        <h1>Controlador de Despesas</h1>
+
+        <div class="balance-container">
+            <h2>Seu Saldo Disponivel</h2>
+            <h1 id="balance">R$ 0,00</h1>
+
+
+            <div class="summary">
+                <div class="income">
+                    <h3>Renda</h3>
+                    <p id="income-amount">R$ 0,00</p> 
+                </div>
+                <div class="expenses">
+                    <h3>Despesas</h3>
+                    <p id="expense-amount">R$ 0,00</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="main-content">
+            <div class="transaction-container">
+                <h2>Transações</h2>
+                <ul id="transaction-list">
+                    <!-- Transactions will be dynamically added here -->
+                </ul>
+            </div>
+
+
+                <div class="form-container">
+                    <h2>Adicionar Transação</h2>
+
+                    <form id="transaction-form" >
+                        <div class="form-group">
+                            <label for="description">Descrição</label>
+                            <input type="text" id="description" placeholder="Adicione uma Descrição..." required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="amount">Valor</label>
+                            <input type="number" id="amount" placeholder="Adicione um valor..." required>
+                            <small>Use negativo (-) para despesas</small>
+                        </div>
+                        <button type="submit">Adicionar Transação</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    
+        <script src="script.js"></script>
+    </body>
+</html>
