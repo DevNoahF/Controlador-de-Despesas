@@ -21,6 +21,10 @@ function addTransaction(e) {
     const description = descriptionEl.value.trim();
     const amount = parseFloat(amountEl.value.trim());
 
+    if (!description || Number.isNaN(amount)) {
+        return; // evita inserir dados inválidos
+    }
+
     console.log(typeof amount); // verificar o tipo de dado
 
     transactions.push({
@@ -34,6 +38,11 @@ function addTransaction(e) {
     updateSummary()
 
     transactionFormEl.reset() // limpa o formulário após o envio
+}
+
+function formatCurrency(value) {
+    if (Number.isNaN(value)) return "R$ 0,00";
+    return value.toLocaleString("pt-BR", { style: "currency", currency: "BRL" });
 }
 
 function updateTransactions() {
@@ -74,9 +83,9 @@ function updateSummary() {
     const income = transactions.filter(t => t.amount > 0).reduce((acc, t) => acc + t.amount, 0);
     const expenses = transactions.filter(t => t.amount < 0).reduce((acc, t) => acc + t.amount, 0);
 
-    balanceEl.textContent = balance;
-    incomeAmountEl.textContent = income;
-    expenseAmountEl.textContent = Math.abs(expenses);
+    balanceEl.textContent = formatCurrency(balance);
+    incomeAmountEl.textContent = formatCurrency(income);
+    expenseAmountEl.textContent = formatCurrency(Math.abs(expenses));
 }
 
 function removeTransaction(id) {

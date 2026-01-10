@@ -18,6 +18,55 @@ body{
 
 }
 
+.footer-signature{
+    position: fixed;
+    bottom: 10px;
+    left: 0;
+    right: 0;
+    text-align: center;
+    font-size: 0.8rem;
+    letter-spacing: 1px;
+    color: #006eff;
+    opacity: 0.9;
+
+.footer-signature a{
+    color: inherit;
+    text-decoration: none;
+    padding: 4px 8px;
+    border-radius: 999px;
+    transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.footer-signature a:hover{
+    background-color: rgba(0, 110, 255, 0.12);
+    color: #004aad;
+}
+
+.footer-signature a{
+    color: inherit;
+    text-decoration: none;
+    padding: 4px 8px;
+    border-radius: 999px;
+    transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.footer-signature a:hover{
+    background-color: rgba(0, 110, 255, 0.12);
+    color: #004aad;
+}
+    .footer-signature a{
+        color: inherit;
+        text-decoration: none;
+        padding: 4px 8px;
+        border-radius: 999px;
+        transition: background-color 0.2s ease, color 0.2s ease;
+    }
+
+    .footer-signature a:hover{
+        background-color: rgba(0, 110, 255, 0.12);
+        color: #004aad;
+}
+
 .container{
     width: 100%;
     max-width: 1200px;
